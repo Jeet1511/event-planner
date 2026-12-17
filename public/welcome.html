@@ -1,50 +1,109 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2e7">
-  <meta name="description" content="Turn an event brief into an INR budget, schedule, and vendor shortlist with EventPilot AI. Review proposals before applying them.">
-  <title>EventPilot AI — An event planning workspace</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./welcome.css">
-  <script src="./welcome.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap top"><a class="brand" href="./">EventPilot <small>AI</small></a><a href="https://github.com/Jeet1511/event-planner">Source on GitHub ↗</a></header>
-  <main class="wrap" id="main">
-    <section class="opening" aria-labelledby="main-heading">
-      <div class="intro">
-        <p class="label">For weddings, birthdays, and community events</p>
-        <h1 id="main-heading">From a brief to an event plan.</h1>
-        <p class="lead">Describe the event in your own words. Review a draft budget, schedule, and vendor requirements, then apply the changes you approve.</p>
-        <a class="button" href="./index.html">Open the planner <span aria-hidden="true">↗</span></a>
-      </div>
-      <section class="folio" aria-labelledby="sample-heading">
-        <div class="folio-head"><span class="label">Sample event</span><span>Kolkata · 250 guests</span></div>
-        <h2 id="sample-heading">A Bengali wedding</h2>
-        <label for="sample-budget">Adjust the example budget</label>
-        <output id="budget-total" for="sample-budget">₹8,00,000</output>
-        <input type="range" id="sample-budget" min="400000" max="1200000" value="800000" step="50000" aria-valuetext="₹8,00,000">
-        <dl class="allocations">
-          <div><dt>Catering <span>38%</span></dt><dd data-share="38">₹3,04,000</dd></div>
-          <div><dt>Venue <span>28%</span></dt><dd data-share="28">₹2,24,000</dd></div>
-          <div><dt>Decoration <span>16%</span></dt><dd data-share="16">₹1,28,000</dd></div>
-        </dl>
-        <p class="example-note">Three sample allocations. The remaining 18% covers photography, logistics, and contingency.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff3e6" />
+    <title>EventPilot AI — Event planning workspace</title>
+    <meta
+      name="description"
+      content="Draft a budget, find vendors and plan the day with EventPilot AI. Review each proposal before saving."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./welcome.css" />
+    <script src="./welcome.js" defer></script>
+  </head>
+  <body>
+    <main id="main">
+      <header>
+        <a class="brand" href="./"
+          ><svg
+            viewBox="0 0 64 64"
+            width="34"
+            height="34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <ellipse cx="32" cy="32" rx="10" ry="30" />
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="10"
+              ry="30"
+              transform="rotate(45 32 32)"
+            />
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="10"
+              ry="30"
+              transform="rotate(90 32 32)"
+            />
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="10"
+              ry="30"
+              transform="rotate(135 32 32)"
+            /></svg
+          >EventPilot AI</a
+        >
+        <a href="https://github.com/Jeet1511/event-planner">GitHub ↗</a>
+      </header>
+      <section class="invitation">
+        <h1>A day to<br /><em>remember.</em></h1>
+        <p>
+          Describe your event. Get a first draft of the budget, a vendor
+          shortlist and a schedule you can edit.
+        </p>
+        <a class="open" href="./index.html"
+          >Open the planner <span aria-hidden="true">↗</span></a
+        >
       </section>
-    </section>
-    <section class="walkthrough" aria-label="The planning workflow">
-      <article><h2>Describe the day</h2><p>Enter a brief or fill in the event details manually.</p></article>
-      <article><h2>Review a draft</h2><p>Check budget categories, dependencies, and the requirements behind vendor decisions.</p></article>
-      <article><h2>Approve changes</h2><p>Review proposed updates before they affect saved event records.</p></article>
-    </section>
-    <section class="offline" aria-labelledby="offline-heading">
-      <div><p class="label">Local walkthrough</p><h2 id="offline-heading">Try the sample on your machine.</h2><p>The scripted demo runs without an AI key and uses fictional event details.</p></div>
-      <pre><code>npm run demo</code></pre>
-    </section>
-  </main>
-  <footer class="wrap foot"><span>EventPilot AI by Jeet Mondal</span><a href="https://github.com/Jeet1511/event-planner#run-locally">Setup and project status ↗</a></footer>
-</body>
+      <figure>
+        <img
+          src="./courtyard.webp"
+          alt="Marigolds draped over a candlelit wedding table in a terracotta courtyard."
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span>Sample wedding</span> Kolkata, India &nbsp; · &nbsp; 250 guests
+        </figcaption>
+      </figure>
+      <section class="estimate" aria-label="Wedding budget example">
+        <div class="amount">
+          <label for="sample-budget">Try a wedding budget</label
+          ><output id="budget-total" for="sample-budget">₹8,00,000</output>
+        </div>
+        <input
+          type="range"
+          id="sample-budget"
+          min="400000"
+          max="1200000"
+          value="800000"
+          step="50000"
+        />
+        <dl>
+          <div>
+            <dt>Catering</dt>
+            <dd data-share="38">₹3,04,000</dd>
+          </div>
+          <div>
+            <dt>Venue</dt>
+            <dd data-share="28">₹2,24,000</dd>
+          </div>
+          <div>
+            <dt>Flowers &amp; décor</dt>
+            <dd data-share="16">₹1,28,000</dd>
+          </div>
+          <div>
+            <dt>Other costs</dt>
+            <dd data-share="18">₹1,44,000</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </body>
 </html>

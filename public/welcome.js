@@ -13,7 +13,15 @@ function showBudget() {
   total.value = formatted;
   budget.setAttribute('aria-valuetext', formatted);
   for (const allocation of allocations) {
-    allocation.textContent = format.format(amount * Number(allocation.dataset.share) / 100);
+    allocation.parentElement.style.setProperty(
+      '--level',
+      String(
+        (amount * Number(allocation.dataset.share)) / (Number(budget.max) * 38),
+      ),
+    );
+    allocation.textContent = format.format(
+      (amount * Number(allocation.dataset.share)) / 100,
+    );
   }
 }
 

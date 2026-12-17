@@ -1,13 +1,13 @@
 # EventPilot AI
 
-Art direction: An event coordinator’s working folio.
+The wedding invitation opens onto an editable example. The range input updates INR allocations and scales each bar against the maximum catering amount. The example is separate from saved plans.
 
-An event coordinator’s working folio. Forest green text, marigold and off-white paper, and Instrument Serif carry over from the planner’s editorial styling. The landing page’s sample is a fictional Kolkata wedding. The three funding lines come from the scripted demo.
+## Assets
 
-| Commitment | Browser check | State |
-| --- | --- | --- |
-| Adjust the sample budget | Use the range with keyboard input and check the three INR allocations | Verified |
-| Enter the planner | Follow the main action into the existing workspace | Verified |
-| Offline scripted walkthrough | Start the demo, generate a proposal, review it, and create an event | Verified |
+Generated courtyard.webp in public, plus local Instrument Serif and DM Sans. Fonts and images are served by the app with explicit MIME types.
 
-Desktop and 390 px mobile layouts were captured in Chrome. Budget slider, manual entry, review and save passed against the scripted planner. The repository includes a [desktop capture](./docs/portfolio-preview.webp).
+## Verification
+
+The example calculation and the path through manual event entry, plan review and saving worked in Chrome with the scripted provider. All 96 tests passed.
+
+The [desktop preview](./docs/portfolio-preview.webp) and the 390 px mobile layout were captured with reduced motion. Chrome checks also covered the normal animation settings and narrow layouts down to 320 px.
