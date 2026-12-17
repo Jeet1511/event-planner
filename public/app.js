@@ -858,7 +858,7 @@ $('#hero-create').addEventListener('click', () => {
   input.setSelectionRange(0, 0);
   if (window.matchMedia('(max-width: 900px)').matches) setPlannerOpen(true);
 });
-$('#manual-create').addEventListener('click', () => openCreate('describe'));
+$('#manual-create').addEventListener('click', () => openCreate('manual'));
 $('#edit-event').addEventListener('click', () => openCreate('describe', true));
 
 /* AI intake, manual dialog path */

@@ -9,6 +9,7 @@
  * canned, so the UI labels it "Test AI". This file is a development harness:
  * it contains no planning intelligence, only fixed JSON for each request shape.
  */
+import { fileURLToPath } from 'node:url';
 import { createApp } from '../server.mjs';
 
 const PLAN = {
@@ -113,7 +114,6 @@ const GENERIC_TURN = {
   impactSummary: 'No changes proposed.', affectedComponents: [], questions: [], actions: []
 };
 
-let turnIndex = 0;
 const scripted = {
   plan: PLAN,
   intake: EXTRACTION,
@@ -127,7 +127,6 @@ const scripted = {
     if (/cancel|photograph|no longer available/i.test(text)) return TURNS[2];
     if (/guest|head count|invite more|more people/i.test(text)) return TURNS[1];
     if (/budget|lakh|crore|cut|reduce|cheap|elegant/i.test(text)) return TURNS[0];
-    turnIndex += 1;
     return GENERIC_TURN;
   }
 };
@@ -148,7 +147,7 @@ const demoProvider = {
 };
 
 const app = createApp({
-  dataDir: process.env.EVENTPILOT_DATA_DIR || new URL('../.demo-data/', import.meta.url).pathname.replace(/^\//, ''),
+  dataDir: process.env.EVENTPILOT_DATA_DIR || fileURLToPath(new URL('../.demo-data/', import.meta.url)),
   ai: { provider: demoProvider }
 });
 const address = await app.listen(Number(process.env.PORT || 3311), '127.0.0.1');

@@ -970,7 +970,7 @@ export function createApp({ dataDir, ai = null, now = () => new Date(), store: i
       throw new HttpError(404, 'No such endpoint.');
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Method not allowed.');
-    const requested = path.resolve(PUBLIC, `.${decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)}`);
+    const requested = path.resolve(PUBLIC, `.${decodeURIComponent(url.pathname === '/' ? '/welcome.html' : url.pathname)}`);
     if (!requested.startsWith(PUBLIC + path.sep) && requested !== path.join(PUBLIC, 'index.html')) throw new HttpError(403, 'Forbidden.');
     const entry = staticCache.get(requested);
     if (!entry) throw new HttpError(404, 'Not found.');

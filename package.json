@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
+    "demo": "node scripts/demo-server.mjs",
     "test": "node --test",
     "verify:prod": "node scripts/verify-production.mjs",
     "verify:render": "node scripts/verify-render-env.mjs",

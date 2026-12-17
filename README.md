@@ -1,10 +1,12 @@
-# EventPilot AI — offline MVP prototype
+# EventPilot AI
 
-Windows-compatible, dependency-free local prototype for planning weddings, birthdays and community events in India. Features include INR budgets and expenses, editable budget categories, tasks, manual vendor records, quotation comparison, guest RSVPs and structured AI planning proposals through Groq, Gemini or a local model you opt into.
+![EventPilot AI landing page](./docs/portfolio-preview.webp)
 
-> **Important:** This is a local demonstration, not the approved production architecture. It has no authentication, multi-user authorization, hosted database or production-grade document malware scanning. It binds to `127.0.0.1` and stores event/guest data as plaintext JSON. Do not expose it to a network or enter real guest contact details, sensitive contracts or confidential information. Render is the intended hosting platform, but this build is not yet deployable: authentication and PostgreSQL persistence must be implemented first.
+EventPilot turns a wedding, birthday, or community-event brief into an INR budget, timeline, and vendor requirements. You review the draft before saving it. The workspace also tracks expenses, quotations, and RSVPs.
 
-## Requirements and run
+The default local setup binds to loopback and stores event data in JSON. Use fictional records for demonstrations. The optional hosted setup uses one shared workspace key and Supabase persistence. Per-user permissions and production document handling remain future work.
+
+## Run locally
 
 - Windows 10/11
 - Node.js 20.9 or newer (Node 22 recommended)
@@ -66,8 +68,7 @@ In every case: AI output is a **suggestion**. It cannot establish vendor identit
 or availability; financial totals, remaining balance, percentages and dates are always computed in
 integer paise and calendar arithmetic by `src/core.mjs` and `src/planning.mjs`. A generated plan is
 reviewed before saving, and assistant changes are applied only after you approve them.
-`node scripts/demo-server.mjs` runs the whole workflow offline on scripted responses (labelled
-“Test AI”) — it contains no model.
+Run `npm run demo` and open `http://127.0.0.1:3311` for the scripted walkthrough. It uses fixed responses for a fictional Kolkata wedding and needs no provider credentials.
 
 ## Feature status
 
